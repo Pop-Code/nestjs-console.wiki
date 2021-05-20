@@ -103,3 +103,5 @@ Here the all commands will be grouped in a cli _something_ and attached to the c
 })
 export class MyOtherService {...}
 ```
+
+Next: [Command handler signature](https://github.com/Pop-Code/nestjs-console/wiki/Command-handler-signature)
