@@ -37,7 +37,7 @@ You can get the root command using the method ```getRootCli``` of the _ConsoleSe
 
 ```ts
 const root = this.consoleService.getRootCli();
-root.options({...}) or root.requiredOption({...})
+root.options({...}) or root.requiredOption({...}) // see npm commander packages for more details
 ```
 
 ### Examples
