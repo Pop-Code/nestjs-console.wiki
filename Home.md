@@ -11,5 +11,6 @@
 * [How to execute the cli](https://github.com/Pop-Code/nestjs-console/wiki/how-to-execute-the-cli)
 * [API](https://pop-code.github.io/nestjs-console)
 * [Changelog](https://github.com/Pop-Code/nestjs-console/blob/master/CHANGELOG.md)
+* [Upgrade from v4 to v5](https://github.com/Pop-Code/nestjs-console/wiki/Upgrade-from-v4-to-v5)
 
 [github]: https://github.com/Pop-Code/nestjs-console
