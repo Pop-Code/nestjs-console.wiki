@@ -1,4 +1,4 @@
-# [Install FROM NPM](https://www.npmjs.com/package/nestjs-console)
+The package is hosted on npm, you can install it using npm or yarn
 
 ```bash
 npm install commander@^7.2.0 nestjs-console
