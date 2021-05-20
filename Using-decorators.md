@@ -79,12 +79,27 @@ export class MyNewService {
     }
 }
 ```
+## Register sub commands to an existing cli 
+If you want to register sub commands to an other group command container, you have to decorate your class using the @Console decorator with the same name.  
 
-If you need to register other sub commands from other Class to the same cli container, you have to decorate your class using the @Console decorator with the same name.
-
+Here the command is the same as the one from MyNewService, grouping all commands
 ```ts
 @Console({
-    command: 'new' // here the command is the same as the one from MyNewService, grouping all commands
+    command: 'new' 
+})
+export class MyOtherService {...}
+```
+
+## Register sub commands to a new cli
+If you want to register a new cli of sub commands, you have to decorate your class using the @Console decorator with the full name of the command.  
+Full name of a command is like a path separated by dot. 
+It represents the full hierarchy of the cli. This way we know were to attach the cli.  
+eg: _cli.child-cli.sub-child_. 
+
+Here the all commands will be grouped in a cli _something_ and attached to the cli _new_
+```ts
+@Console({
+    command: 'new.something'
 })
 export class MyOtherService {...}
 ```
