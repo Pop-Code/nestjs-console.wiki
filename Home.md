@@ -2,8 +2,8 @@
 
 # nestjs-console WIKI
 
-* [Install](full-URL-of-wiki-page)
-* [Getting started](full-URL-of-wiki-page)
+* [Install](https://github.com/Pop-Code/nestjs-console/wiki/Install-from-npm)
+* [Getting started](https://github.com/Pop-Code/nestjs-console/wiki/Getting-started)
 
 
 
