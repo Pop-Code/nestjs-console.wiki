@@ -1,7 +1,7 @@
 The built package is hosted on [npm](https://www.npmjs.com/package/nestjs-console), you can install it using npm or yarn
 
 ```bash
-npm install commander@^7.2.0 nestjs-console
+npm install commander@^7.2.0 nestjs-console --save
 ```
 Or using yarn
 ```bash
