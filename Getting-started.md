@@ -47,5 +47,5 @@ You can now inject the _ConsoleService_ inside any nestjs providers, controllers
 
 There are 2 ways of registering providers methods to the console.  
 
-* [Using the console service]()
+* [Using the ConsoleService provider]()
 * [Using @decorators]()
