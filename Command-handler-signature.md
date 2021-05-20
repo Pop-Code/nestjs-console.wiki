@@ -7,9 +7,40 @@
 Your handler will receive all command arguments, the options of the current command.  
 The last argument is the command instance from commander.
 
-## How to define global options
+## Command Options
+
+By default the presence of an option is not required.
+
+-   If you need to force the presence of an option, set the required options to true.
+-   If you need to force the presence of the argument of an option, you have to use `<options>` instead of `[options]`
+
+With option.required = false  
+`-o, --option` => option is optional and will be true if specified  
+`-o, --option <oValue>` option is optional and oValue argument is required  
+`-o, --option [oValue]` option is optional and oValue argument is also optional
+
+With option.required = true  
+`-o, --option` option is required and will be true  
+`-o, --option <oValue>` option is required and oValue argument is required  
+`-o, --option [oValue]` option is required but oValue argument is optional
+
+You can use variadic option argument using `[oValue...]` and `<oValue...>`,
+in this case oValue will be an array.
+Details from commander https://github.com/tj/commander.js#variadic-option
+
+## How to define options and global options
 
 Global options (or parent command options) are declared on one of the parent command.
+
+To delcare root options (for the whole cli program) you have to defined them on the root command.
+You can get the root command using the method ```getRootCli``` of the _ConsoleService_
+
+```ts
+const root = this.consoleService.getRootCli();
+root.options({...}) or root.requiredOption({...})
+```
+
+### Examples
 
 ```ts
 Interface GlobalOptions {
@@ -22,7 +53,8 @@ Interface Options {
 }
 ```
 
-### Example using _ConsoleService_
+#### Using _ConsoleService_
+
 ```ts
 @Injectable()
 class MyService {
@@ -72,7 +104,7 @@ class MyService {
 }
 ```
 
-### Example using _@decorators_
+#### Using _@decorators_
 
 ```ts
 @Console({
@@ -114,4 +146,3 @@ class MyService {
     }
 }
 ```
-
