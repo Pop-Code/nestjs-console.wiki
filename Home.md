@@ -6,5 +6,6 @@
 * [Getting started](https://github.com/Pop-Code/nestjs-console/wiki/Getting-started)
 * [Using the ConsoleService provider](https://github.com/Pop-Code/nestjs-console/wiki/Using-the-ConsoleService)
 * [Using @decorators](https://github.com/Pop-Code/nestjs-console/wiki/Using-decorators)
+* [Command handler signature](https://github.com/Pop-Code/nestjs-console/wiki/Command-handler-signature)
 
 [npm]: https://www.npmjs.com/package/nestjs-console
