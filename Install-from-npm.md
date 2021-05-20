@@ -2,7 +2,9 @@ The built package is hosted on [npm](https://www.npmjs.com/package/nestjs-consol
 
 ```bash
 npm install commander@^7.2.0 nestjs-console
-# or unig yarn
+```
+Or using yarn
+```bash
 yarn add commander@^7.2.0 nestjs-console
 ```
 
