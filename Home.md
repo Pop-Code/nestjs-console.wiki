@@ -11,4 +11,4 @@
 * [How to execute the cli](https://github.com/Pop-Code/nestjs-console/wiki/how-to-execute-the-cli)
 * [API](https://pop-code.github.io/nestjs-console)
 
-[npm]: https://www.npmjs.com/package/nestjs-console
+[github]: https://github.com/Pop-Code/nestjs-console
