@@ -43,9 +43,8 @@ import { MyService } from './service';
 export class MyModule {}
 ```
 
-You can now inject the _ConsoleService_ inside any nestjs providers, controllers...
-
-There are 2 ways of registering providers methods to the console.  
+You can now inject the _ConsoleService_ inside any nestjs providers, controllers... You can also use the _@Console_ and _@Command_ decorators to register commands
+  
 
 * [Using the ConsoleService provider]()
 * [Using @decorators]()
