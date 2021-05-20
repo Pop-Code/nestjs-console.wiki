@@ -85,3 +85,5 @@ export class MyService {
     };
 }
 ```
+
+Next: [Command handler signature](https://github.com/Pop-Code/nestjs-console/wiki/Command-handler-signature)
