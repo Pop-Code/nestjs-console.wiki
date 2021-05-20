@@ -46,5 +46,5 @@ export class MyModule {}
 You can now inject the _ConsoleService_ inside any nestjs providers, controllers... You can also use the _@Console_ and _@Command_ decorators to register commands
   
 
-* [Using the ConsoleService provider]()
-* [Using @decorators]()
+* [Using the ConsoleService provider](https://github.com/Pop-Code/nestjs-console/wiki/Console-service)
+* [Using @decorators](https://github.com/Pop-Code/nestjs-console/wiki/Decorators)
