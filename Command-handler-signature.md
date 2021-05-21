@@ -26,7 +26,7 @@ With option.required = true
 
 You can use variadic option argument using `[oValue...]` and `<oValue...>`,
 in this case oValue will be an array.
-Details from commander https://github.com/tj/commander.js#variadic-option
+[Details from commander](https://github.com/tj/commander.js#variadic-option)
 
 ## How to define options and global options
 
