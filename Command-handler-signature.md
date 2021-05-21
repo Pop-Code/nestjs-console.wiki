@@ -1,7 +1,7 @@
 ## Signature
 
 ```ts
-(...commandArguments[]; options: object, commandInstance: commander.Command) => Promise<any> | any
+(...commandArguments: any[]; options: object, commandInstance: commander.Command) => Promise<any> | any
 ```
 
 Your handler will receive all command arguments, the options of the current command.  
