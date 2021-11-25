@@ -3,11 +3,11 @@ The built package is hosted on [npm](https://www.npmjs.com/package/nestjs-consol
 > Latest Nestjs-console is compatible with nestjs@^8. For nestjs@^7, you must use version nestjs-console@5.0.1
 
 ```bash
-npm install commander@^8.1.0 nestjs-console --save
+npm install nestjs-console --save
 ```
 Or using yarn
 ```bash
-yarn add commander@^8.1.0 nestjs-console
+yarn add nestjs-console
 ```
 
 Next: [Getting started](https://github.com/Pop-Code/nestjs-console/wiki/Getting-started)
