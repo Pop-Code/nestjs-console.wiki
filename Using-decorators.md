@@ -16,7 +16,7 @@ Nestjs providers that are decorated with _@Console_ will be scanned and each mem
 
 ```ts
 // service.ts - a nestjs provider using console decorators
-import { Console, Command, createSpinner } from 'nestjs-console';
+import { Console, Command } from 'nestjs-console';
 
 @Console()
 export class MyService {
