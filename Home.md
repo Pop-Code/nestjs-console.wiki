@@ -9,6 +9,7 @@
 * [Command handler signature](https://github.com/Pop-Code/nestjs-console/wiki/Command-handler-signature)
 * [Command options](https://github.com/Pop-Code/nestjs-console/wiki/Command-handler-signature#command-options)
 * [How to execute the cli](https://github.com/Pop-Code/nestjs-console/wiki/how-to-execute-the-cli)
+* [Upgrade from v10 to v11](https://github.com/Pop-Code/nestjs-console/wiki/Upgrade-from-v10-to-v11)
 * [API](https://pop-code.github.io/nestjs-console)
 * [Changelog](https://github.com/Pop-Code/nestjs-console/blob/master/CHANGELOG.md)
 

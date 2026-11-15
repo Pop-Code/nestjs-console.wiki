@@ -41,7 +41,7 @@ yarn console:dev --help
 Usage: console [options] [command]
 
 Options:
-  -h, --help            output usage information
+  -h, --help            display help for command
 
 Commands:
   list <directory>      List content of a directory
