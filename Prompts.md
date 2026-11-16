@@ -1,4 +1,4 @@
-Since v11.1.0, commands can ask questions in the terminal.
+Since v12.0.0, commands can ask questions in the terminal.
 
 ## Ask the missing values
 

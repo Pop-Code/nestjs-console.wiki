@@ -1,4 +1,4 @@
-Since v11.1.0, the cli can complete the commands, the options and the choices in bash, zsh and fish.
+Since v12.0.0, the cli can complete the commands, the options and the choices in bash, zsh and fish.
 
 ```ts
 new BootstrapConsole({

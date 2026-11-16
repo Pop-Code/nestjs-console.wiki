@@ -14,7 +14,7 @@ new BootstrapConsole({
 }).run();
 ```
 
-`run()` (since v11.1.0) creates the application, executes the command and always closes the application, so the `onModuleDestroy` and `onApplicationShutdown` hooks run (database connections are closed...).
+`run()` (since v12.0.0) creates the application, executes the command and always closes the application, so the `onModuleDestroy` and `onApplicationShutdown` hooks run (database connections are closed...).
 If the command fails, the error is printed and `process.exitCode` is set to 1 (or to the exit code of commander, eg for an unknown command). The process is not killed.
 
 You can configure the root cli with the `cli` option:

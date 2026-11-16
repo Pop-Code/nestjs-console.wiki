@@ -1,6 +1,6 @@
 ## nestjs-console v12
 
-v12 is published as an ES module only, like NestJS 12 and commander 15. The API is the same as v11.1.
+v12 is published as an ES module only, like NestJS 12 and commander 15. The API of v11 is unchanged; v12 also adds the features listed in the [changelog](https://github.com/Pop-Code/nestjs-console/blob/master/CHANGELOG.md) (prompts, typed options, parameter decorators, testing, shell completion...).
 
 ### CommonJS projects
 

@@ -1,4 +1,4 @@
-Since v11.1.0, decorated commands work like nest controllers: parameter decorators with pipes, guards, interceptors and exception filters.
+Since v12.0.0, decorated commands work like nest controllers: parameter decorators with pipes, guards, interceptors and exception filters.
 
 ## Parameter decorators
 
@@ -95,7 +95,7 @@ A guard that returns false throws a `ForbiddenException`. The value returned by 
 ## When the execution context is used
 
 A command runs in a nest execution context only when its method or its class uses a parameter decorator (`@Arg`, `@Opt`, `@Cmd`, a custom decorator) or an enhancer (`@UseGuards`, `@UseInterceptors`, `@UsePipes`, `@UseFilters`).
-Other commands receive the arguments of commander, as before v11.1.0.
+Other commands receive the arguments of commander, as before v12.0.0.
 
 In an execution context, with NestJS >= 10, the global enhancers of the application (`APP_GUARD`, `APP_INTERCEPTOR`, `APP_PIPE`, `APP_FILTER` providers) also apply.
 If a global enhancer is written for HTTP (eg an authentication guard), skip the other contexts:

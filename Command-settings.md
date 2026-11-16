@@ -1,4 +1,4 @@
-Since v11.1.0, commands (`@Command`, `@Console` and `ConsoleService.createCommand`) support the settings of [commander](https://github.com/tj/commander.js).
+Since v12.0.0, commands (`@Command`, `@Console` and `ConsoleService.createCommand`) support the settings of [commander](https://github.com/tj/commander.js).
 
 ## Arguments
 

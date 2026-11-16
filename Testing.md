@@ -1,4 +1,4 @@
-Since v11.1.0, `runCommand()` executes a command in a new application and returns its result. The application is closed after the command and the process never exits.
+Since v12.0.0, `runCommand()` executes a command in a new application and returns its result. The application is closed after the command and the process never exits.
 
 ```ts
 import { runCommand } from 'nestjs-console';

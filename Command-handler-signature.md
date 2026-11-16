@@ -7,7 +7,7 @@
 Your handler will receive all command arguments, the options of the current command.  
 The last argument is the command instance from commander.
 
-Since v11.1.0, decorated commands can also inject what they need with `@Arg()`, `@Opt()` and `@Cmd()`, see [Parameter decorators](https://github.com/Pop-Code/nestjs-console/wiki/Parameter-decorators-and-enhancers).
+Since v12.0.0, decorated commands can also inject what they need with `@Arg()`, `@Opt()` and `@Cmd()`, see [Parameter decorators](https://github.com/Pop-Code/nestjs-console/wiki/Parameter-decorators-and-enhancers).
 
 ## Command Options
 

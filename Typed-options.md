@@ -1,4 +1,4 @@
-Since v11.1.0, the options of a command can be declared on a class with the `@ConsoleOption()` decorator. The class gives the type of the options, and can be validated.
+Since v12.0.0, the options of a command can be declared on a class with the `@ConsoleOption()` decorator. The class gives the type of the options, and can be validated.
 
 ```ts
 import { IsInt, Max } from 'class-validator';
