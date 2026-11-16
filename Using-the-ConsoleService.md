@@ -1,89 +1,110 @@
-As a simple example, we will define a cli with 2 commands, _new_ and _list_.  
-The _new_ command will have 2 sub commands, _directory_ and _file_
+# Commands with the ConsoleService
 
-### Commands stack example
+The `ConsoleService` creates commands from code. Use it when the commands are only known at runtime (eg one command per plugin or per entity), or when you prefer to declare them without decorators.
+
+Both ways can be used in the same cli.
+
+## Example
+
+We create the commands `list <directory>`, `new file <name>` and `new directory <name>`:
 
 ```
-Cli -> new -> [
-        directory -> execution,
-        file -> execution
-    ]
-    -> list -> execution
+my-cli
+├── list <directory>
+└── new
+    ├── file <name>
+    └── directory <name>
 ```
-
-Registering methods using the _ConsoleService_ is more flexible than decorators.  
-When you use the _ConsoleService_, you simply bind your methods to the cli manually.  
-This is useful if you need to create the cli or a part of the cli at runtime.  
-This way you can also create multiple commands and sub commands from the same context.
-
-Note: you can use both the _ConsoleService_ and the decorators.
 
 ```ts
-// service.ts - a nestjs provider
 import { Injectable } from '@nestjs/common';
 import { ConsoleService } from 'nestjs-console';
 
 @Injectable()
-export class MyService {
+export class FilesService {
     constructor(private readonly consoleService: ConsoleService) {
-        // get the root cli
-        const cli = this.consoleService.getCli();
+        const cli = this.consoleService.getRootCli();
 
-        // create a single command (See [npm commander arguments/options for more details])
+        // my-cli list <directory>
         this.consoleService.createCommand(
-            {
-                command: 'list <directory>',
-                description: 'description'
-            },
-            this.listContent,
-            cli // attach the command to the cli
+            { command: 'list <directory>', description: 'List a directory' },
+            this.list,
+            cli
         );
 
-        // create a parent command container
-        const groupCommand = this.consoleService.createGroupCommand(
-            {
-                command: 'new',
-                description: 'A command to create an item'
-            },
-            cli // attach the command to the root cli
-        );
+        // my-cli new: a group of commands
+        const group = this.consoleService.createGroupCommand({ command: 'new', description: 'Create an item' }, cli);
 
-        // create command
-        this.consoleService.createCommand(
-            {
-                command: 'file <name>',
-                description: 'Create a file'
-            },
-            this.createFile,
-            groupCommand // attach the command to the group
-        );
+        // my-cli new file <name>
+        this.consoleService.createCommand({ command: 'file <name>', description: 'Create a file' }, this.createFile, group);
 
-        // create an other sub command
+        // my-cli new directory <name>
         this.consoleService.createCommand(
-            {
-                command: 'directory <name>',
-                description: 'Create a directory'
-            },
+            { command: 'directory <name>', description: 'Create a directory' },
             this.createDirectory,
-            groupCommand // attach the command to the group
+            group
         );
     }
 
-    listContent = async (directory: string): void | Promise<void> => {
-        console.log(`Listing files in directory ${directory}`);
-        // your code...
+    // arrow functions keep "this"
+    list = (directory: string) => {
+        console.log(`Listing ${directory}`);
     };
 
-    createFile = async (name: string): void | Promise<void> => {
-        console.log(`Creating a file named ${name}`);
-        // your code...
+    createFile = (name: string) => {
+        console.log(`Creating the file ${name}`);
     };
 
-    createDirectory = async (name: string): void | Promise<void> => {
-        console.log(`Creating a directory named ${name}`);
-        // your code...
+    createDirectory = (name: string) => {
+        console.log(`Creating the directory ${name}`);
     };
 }
 ```
 
-Next: [Command handler signature](https://github.com/Pop-Code/nestjs-console/wiki/Command-handler-signature)
+The service must be a provider of a module that imports `ConsoleModule`.
+
+## Methods
+
+| Method                                         | Description                                                                         |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `getRootCli()`                                 | The root command of the cli (a commander `Command`)                                 |
+| `getCli(name?)`                                | A group by its full name (`'db.seed'`), or the root cli without name                |
+| `createCommand(settings, handler, parent)`     | Create a command. Returns the commander `Command`                                   |
+| `createGroupCommand(settings, parent)`         | Create a group of commands. Returns the commander `Command`                         |
+| `createOption(definition)`, `createArgument()` | Create a commander `Option` or `Argument` from the [settings](Command-settings)     |
+| `getContainer()`                               | The NestJS application, eg to get a provider with `getContainer().get(MyService)`   |
+| `getPrompt()`                                  | The [PromptService](Prompts#ask-questions-in-a-command)                             |
+
+`settings` accepts all the [command settings](Command-settings) (`options`, `arguments`, `aliases`...).
+
+## Handlers
+
+The handler receives the same values as a decorated method: the arguments, the options and the commander command (see [Arguments and options](Command-handler-signature)).
+
+Use an arrow function or `bind(this)` so `this` is your service:
+
+```ts
+this.consoleService.createCommand({ command: 'list' }, this.list.bind(this), cli);
+```
+
+[Parameter decorators and enhancers](Parameter-decorators-and-enhancers) only work with decorated commands.
+
+## Commands created at runtime
+
+```ts
+@Injectable()
+export class EntitiesCli {
+    constructor(consoleService: ConsoleService, entities: EntitiesRegistry) {
+        const group = consoleService.createGroupCommand({ command: 'export' }, consoleService.getRootCli());
+        for (const entity of entities.all()) {
+            consoleService.createCommand(
+                { command: entity.name, description: `Export the ${entity.name}` },
+                () => entity.export(),
+                group
+            );
+        }
+    }
+}
+```
+
+Next: [Arguments and options](Command-handler-signature)

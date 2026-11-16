@@ -1,4 +1,4 @@
-## Summary
+# Upgrade from v10 to v11
 
 v11 adds support for **NestJS 12** and **commander 14 / 15**. The public API (`ConsoleModule`, `ConsoleService`, `BootstrapConsole`, `@Console`, `@Command`) is unchanged.
 

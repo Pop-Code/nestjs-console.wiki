@@ -1,3 +1,5 @@
+# Upgrade from v4 to v5
+
 ## Updated signature
 
 ### @Console
@@ -8,11 +10,11 @@ Signature of _@Console_ decorator has been updated. _ConsoleOptions_ has been re
 ```
 To
 ```ts
-@Console({command: "myCommand"})`
+@Console({command: "myCommand"})
 ```
 
 ### @Command handler
-Command handler signature has changed. Options are now passed to the handler. See [the command handler signature for more details](https://github.com/Pop-Code/nestjs-console/wiki/Command-handler-signature#signature). 
+Command handler signature has changed. Options are now passed to the handler. See [the command handler signature for more details](https://github.com/Pop-Code/nestjs-console/wiki/Command-handler-signature#what-the-handler-receives). 
 
 ```ts
 handler(arg: any, command: commander.Command){}

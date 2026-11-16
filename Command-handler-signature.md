@@ -1,150 +1,138 @@
-## Signature
+# Arguments and options
+
+## What the handler receives
+
+A command handler receives, in this order:
+
+1. one parameter per **argument** of the command
+2. the **options** of the command (an object)
+3. the commander **command** (to read the global options, the help...)
 
 ```ts
-(...commandArguments: any[]; options: object, commandInstance: commander.Command) => Promise<any> | any
+@Command({
+    command: 'copy <source> <destination>',
+    options: [{ flags: '-f, --force', description: 'Overwrite the destination' }]
+})
+copy(source: string, destination: string, options: { force?: boolean }, command: commander.Command) {}
 ```
 
-Your handler will receive all command arguments, the options of the current command.  
-The last argument is the command instance from commander.
+```bash
+my-cli copy a.txt b.txt --force
+# source = 'a.txt', destination = 'b.txt', options = { force: true }
+```
 
-Since v12.0.0, decorated commands can also inject what they need with `@Arg()`, `@Opt()` and `@Cmd()`, see [Parameter decorators](https://github.com/Pop-Code/nestjs-console/wiki/Parameter-decorators-and-enhancers).
+The value returned by the handler (or by its promise) is the `data` returned by `run()` and `boot()`.
 
-## Command Options
+Prefer named parameters? Use `@Arg('source')`, `@Opt('force')` and `@Cmd()`, see [Parameter decorators](Parameter-decorators-and-enhancers).
 
-By default the presence of an option is not required.
+## Arguments
 
--   If you need to force the presence of an option, set the required options to true.
--   If you need to force the presence of the argument of an option, you have to use `<options>` instead of `[options]`
-
-With option.required = false  
-`-o, --option` => option is optional and will be true if specified  
-`-o, --option <oValue>` option is optional and oValue argument is required  
-`-o, --option [oValue]` option is optional and oValue argument is also optional
-
-With option.required = true  
-`-o, --option` option is required and will be true  
-`-o, --option <oValue>` option is required and oValue argument is required  
-`-o, --option [oValue]` option is required but oValue argument is optional
-
-You can use variadic option argument using `[oValue...]` and `<oValue...>`,
-in this case oValue will be an array.
-[Details from commander](https://github.com/tj/commander.js#variadic-option)
-
-## How to define options and global options
-
-Global options (or parent command options) are declared on one of the parent command.
-
-To delcare root options (for the whole cli program) you have to defined them on the root command.
-You can get the root command using the method ```getRootCli``` of the _ConsoleService_
+| Syntax         | Meaning                                   | Value                       |
+| -------------- | ----------------------------------------- | --------------------------- |
+| `<name>`       | required                                  | a string                    |
+| `[name]`       | optional                                  | a string or `undefined`     |
+| `<names...>`   | one or more, must be the last argument    | an array of strings         |
+| `[names...]`   | zero or more, must be the last argument   | an array (empty when none)  |
 
 ```ts
-const root = this.consoleService.getRootCli();
-root.options({...}) or root.requiredOption({...}) // see npm commander packages for more details
+@Command({ command: 'deploy <service> [version] [regions...]' })
+deploy(service: string, version: string | undefined, regions: string[]) {}
 ```
 
-### Examples
+```bash
+my-cli deploy api                # service = 'api', version = undefined, regions = []
+my-cli deploy api 1.2 eu us      # service = 'api', version = '1.2', regions = ['eu', 'us']
+my-cli deploy                    # error: missing required argument 'service'
+```
+
+Add a description, a parser, a default value or choices with the `arguments` setting, see [Command settings](Command-settings#arguments).
+
+## Options
+
+An option is declared with its `flags`: a short flag, a long flag, and its value.
+
+| Flags                       | Usage                      | Value                                       |
+| --------------------------- | -------------------------- | ------------------------------------------- |
+| `-f, --force`               | `--force` or `-f`          | `true`, or `undefined` when not passed      |
+| `--no-color`                | `--no-color`               | `color` is `true` by default, `false` when passed |
+| `-p, --port <port>`         | `--port 80` or `-p 80`     | a string, the value is required             |
+| `-l, --log [level]`         | `--log` or `--log debug`   | `true` without value, else the string       |
+| `-t, --tags <tags...>`      | `--tags a b c`             | an array of strings                         |
+
+The name of the value is the long flag in camel case: `--dry-run` is `options.dryRun`.
+
+By default an option is not required. Set `required: true` to require it:
 
 ```ts
-Interface GlobalOptions {
-    globalOption?: any
-}
-
-Interface Options {
-    option1?: any
-    option2: any
-}
+@Command({
+    command: 'serve',
+    options: [
+        { flags: '-p, --port <port>', description: 'The port', defaultValue: '3000' },
+        { flags: '-H, --host <host>', description: 'The host', required: true },
+        { flags: '--dry-run', description: 'Do not start the server' }
+    ]
+})
+serve(options: { port: string; host: string; dryRun?: boolean }) {}
 ```
 
-#### Using _ConsoleService_
-
-```ts
-@Injectable()
-class MyService {
-    constructor(private readonly consoleService: ConsoleService){
-        const cli = this.consoleService.createGroupCommand({
-            description: 'A complete command handler',
-            command: 'myCommandWithArgumentsAndOptions <arg1> <arg2>',
-            options: [
-                {
-                    flags: '-g, --globalOption <value>',
-                    required: false
-                }
-            ]
-        });
-        this.consoleService.createCommand({
-                command: 'myCommandWithArgumentsAndOptions <arg1> <arg2>',
-                options: [
-                    {
-                        flags: '-o1, --option1 <o1Value>',
-                        required: false
-                    },
-                    {
-                        flags: '-o2, --option2 <o1Value>',
-                        required: true
-                    }
-                ]
-            }, 
-            this.commandHandler, // you can also pass an object {instance: this, methodName: 'commandHandler'}
-            cli
-        );
-    }
-
-    commandHandler(arg1: string, arg2: string, options: Options, command: commander.Command): void {
-        // read command arguments
-        console.log(arg1, arg2);
-        
-        // read the command options
-        console.log(options); // or using the command instance command.opts()
-
-        // read the global options from the parent (group command options)
-        const parentOptions = command.parent?.opts();
-
-        // you can retrieve parent options of any parent in the stack
-        const parentOptions = command.parent?.parent?.parent?.opts();
-
-    }
-}
+```bash
+my-cli serve -H localhost             # { port: '3000', host: 'localhost' }
+my-cli serve -H localhost -p 8080     # { port: '8080', host: 'localhost' }
+my-cli serve                          # error: required option '-H, --host <host>' not specified
 ```
 
-#### Using _@decorators_
+Values are strings. To get a number, parse it with `fn` (`fn: (value) => parseInt(value, 10)`), use a [pipe](Parameter-decorators-and-enhancers), or a [typed option](Typed-options).
+See [Command settings](Command-settings#options) for the other settings (`choices`, `env`, `conflicts`...).
+
+## Global options
+
+Options declared on a group are available for all its commands. They are passed before or after the command:
 
 ```ts
 @Console({
-    command: "cli",
-    options: [
-        {
-            flags: '-g, --globalOption <value>',
-            required: false
-        }
-    ]
+    command: 'deploy',
+    options: [{ flags: '-e, --env <env>', description: 'The environment', defaultValue: 'staging' }]
 })
-class MyService {
-    @Command({
-        command: 'myCommandWithArgumentsAndOptions <arg1> <arg2>',
-        options: [
-            {
-                flags: '-o1, --option1 <o1Value>',
-                required: false
-            },
-            {
-                flags: '-o2, --option2 <o1Value>',
-                required: true
-            }
-        ]
-    })
-    commandHandler(arg1: string, arg2: string, options: Options, command: commander.Command): void {
-        // read command arguments
-        console.log(arg1, arg2);
-        
-        // read the command options
-        console.log(options); // or using the command instance command.opts()
-
-        // read the global options from the parent (group command options)
-        const parentOptions = command.parent?.opts();
-
-        // you can retrieve parent options of any parent in the stack
-        const parentOptions = command.parent?.parent?.parent?.opts();
-
+export class DeployCli {
+    @Command({ command: 'run <service>', options: [{ flags: '-f, --force' }] })
+    run(service: string, options: { force?: boolean }, command: commander.Command) {
+        const { env } = command.parent!.opts(); // the options of the group
+        const all = command.optsWithGlobals(); // { force, env, and the options of the root cli }
     }
 }
 ```
+
+```bash
+my-cli deploy -e production run api --force
+my-cli deploy run api --force -e production
+```
+
+### Options of the whole cli
+
+Declare the options of the root cli with the `cli` option of the bootstrap:
+
+```ts
+new BootstrapConsole({
+    module: AppModule,
+    useDecorators: true,
+    cli: {
+        options: [{ flags: '--verbose', description: 'Display more logs' }]
+    }
+}).run();
+```
+
+```ts
+@Command({ command: 'sync' })
+sync(options: object, command: commander.Command) {
+    const { verbose } = command.optsWithGlobals();
+}
+```
+
+```bash
+my-cli --verbose sync
+my-cli sync --verbose
+```
+
+You can also add them from code: `consoleService.getRootCli().option('--verbose')`.
+
+Next: [Command settings](Command-settings)

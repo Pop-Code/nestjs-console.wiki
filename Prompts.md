@@ -1,8 +1,15 @@
-Since v12.0.0, commands can ask questions in the terminal.
+# Prompts
+
+Commands can ask questions in the terminal, in two ways:
+
+-   [Ask the missing values](#ask-the-missing-values): add `prompt` to an option or an argument
+-   [Ask questions in a command](#ask-questions-in-a-command): inject the `PromptService`
+
+Nothing is asked when the terminal is not interactive (a script, a CI, a pipe), see [Non interactive terminals](#non-interactive-terminals).
 
 ## Ask the missing values
 
-Add `prompt` to an option or an argument: when it is not passed and the terminal is interactive, the value is asked.
+When an option or an argument with `prompt` is not passed, its value is asked:
 
 ```ts
 @Command({
@@ -26,59 +33,122 @@ Role?
 Answer: (user) 1
 Send an email? (y/N) y
 Password?
+
+$ my-cli create john --role admin --password secret
+Send an email? (y/N)
 ```
 
--   `prompt: true` asks the description of the option or argument, a string is the question, `{ message, password: true }` hides the answer
--   Options with `choices` are asked with a list, options without value (`--notify`) with yes/no, a negated option (`--no-email`) asks if the negation is wanted
--   A value with a default value is asked with the default value as answer, a value passed on the command line or with an environment variable is not asked
--   The parser of the option or argument (`fn`) is applied to the answer
--   A prompted argument is optional on the command line (`[name]` in the help)
--   The options of a group are asked before its sub commands
+### The question
 
-When the terminal is not interactive (eg in a script or a CI), nothing is asked: a missing required option (`required: true`) or argument (`<name>`) fails like without prompt.
+| `prompt`                              | The question                              |
+| ------------------------------------- | ----------------------------------------- |
+| `true`                                | the `description`, else the name (`--role`, `name`) |
+| `'Role?'`                             | the string                                |
+| `{ message: 'Password?', password: true }` | the message, the answer is hidden    |
+
+### How the value is asked
+
+| Option or argument                         | Asked with                                         |
+| ------------------------------------------ | -------------------------------------------------- |
+| with `choices`                             | a numbered list, answer with a number or a value   |
+| without value (`--notify`)                 | yes/no                                             |
+| negated (`--no-email`)                     | yes/no: do you want the negation?                  |
+| with a value (`--name <name>`, `<name>`)   | a text                                             |
+| variadic (`<tags...>`)                     | a text, the values separated by spaces             |
+
+-   The default value is proposed as the answer (press enter to keep it)
+-   The parser (`fn`) is applied to the answer
+-   A value passed on the command line, or by an environment variable (`env`), is not asked
+-   A prompted argument is optional on the command line: `[name]` in the help
+-   The options of a group are asked before its commands
 
 ## Ask questions in a command
 
-Inject the `PromptService`:
+Inject the `PromptService` (provided by the `ConsoleModule`) in any provider:
 
 ```ts
 import { Command, Console, PromptService } from 'nestjs-console';
 
-@Console()
+@Console({ command: 'db' })
 export class DbCli {
     constructor(private readonly prompt: PromptService) {}
 
     @Command({ command: 'drop' })
     async drop() {
-        if (!(await this.prompt.confirm('Drop the database?'))) {
+        const env = await this.prompt.select('Environment?', ['staging', 'production']);
+        if (!(await this.prompt.confirm(`Drop the database of ${env}?`))) {
             return;
         }
-        const name = await this.prompt.input('Name of the database to confirm:', {
-            validate: (answer) => answer === 'production' || 'Wrong name'
+        await this.prompt.input('Type the name of the environment to confirm:', {
+            validate: (answer) => answer === env || 'Wrong name'
         });
-        const env = await this.prompt.select('Environment?', ['staging', 'production']);
         const token = await this.prompt.password('Token?');
+        // drop the database...
     }
 }
 ```
 
-| Method                                  | Returns                                                          |
-| --------------------------------------- | ---------------------------------------------------------------- |
-| `input(message, { default, validate })` | The text typed, `validate` returns true or the error to display   |
-| `confirm(message, default = false)`     | true or false (y/yes, n/no)                                       |
-| `password(message, { validate })`       | The text typed, not displayed                                    |
-| `select(message, choices, { default })` | One of the choices, chosen by number or by value                 |
-| `isInteractive()`                       | true if the input is a terminal                                  |
+```
+$ my-cli db drop
+Environment?
+  1) staging
+  2) production
+Answer: 2
+Drop the database of production? (y/N) y
+Type the name of the environment to confirm: prod
+Wrong name
+Type the name of the environment to confirm: production
+Token?
+```
 
-The questions are written to stderr, so the output of the command can be piped. When the input is not interactive, the methods throw a `PromptError`.
+| Method                                  | Returns                                                            |
+| --------------------------------------- | ------------------------------------------------------------------ |
+| `input(message, { default, validate })` | The text typed. `validate` returns `true`, or the error to display |
+| `confirm(message, default = false)`     | `true` or `false` (y, yes, n, no)                                  |
+| `password(message, { validate })`       | The text typed, not displayed                                      |
+| `select(message, choices, { default })` | One of the choices, chosen by number or by value                   |
+| `isInteractive()`                       | `true` if questions can be asked                                   |
+
+The question is asked again until `validate` returns `true`. Ctrl+C in a password cancels the command.
+
+## Non interactive terminals
+
+When the input is not a terminal (a script, a CI, `echo | my-cli`), nothing is asked:
+
+-   A missing required value (`required: true`, `<name>`) fails like without prompt: `error: required option '--password <password>' not specified`
+-   A missing optional value keeps its default value
+-   The methods of the `PromptService` throw a `PromptError`. Check `isInteractive()` first to choose another behavior:
+
+```ts
+if (this.prompt.isInteractive() && !(await this.prompt.confirm('Continue?'))) {
+    return;
+}
+```
 
 ## Streams and tests
 
-The bootstrap `prompt` option changes the streams: `{ input, output, interactive }`.
+The questions are written to **stderr**, so the output of the command can be piped (`my-cli users list | grep john` still asks the questions).
 
-With `runCommand()`, pass the answers, one per question. The questions are returned in `prompts`:
+The bootstrap `prompt` option changes the streams, or forces the interactive mode:
 
 ```ts
-const result = await runCommand(['create'], { module: AppModule, useDecorators: true, answers: ['john', '1', 'y', 'secret'] });
-expect(result.prompts).toContain('Role?');
+new BootstrapConsole({
+    module: AppModule,
+    useDecorators: true,
+    prompt: { input: process.stdin, output: process.stderr, interactive: true }
+}).run();
 ```
+
+In tests, pass the answers to `runCommand()`, one per question. The questions are returned in `prompts`:
+
+```ts
+const result = await runCommand(['create'], {
+    module: AppModule,
+    useDecorators: true,
+    answers: ['john', '1', 'y', 'secret']
+});
+expect(result.prompts).toContain('Role?');
+expect(result.data).toEqual(/* ... */);
+```
+
+See [Testing](Testing).

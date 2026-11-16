@@ -1,23 +1,45 @@
-The built package is hosted on [npm](https://www.npmjs.com/package/nestjs-console), you can install it using npm or yarn
+# Installation
 
 ```bash
-npm install nestjs-console --save
-```
-Or using yarn
-```bash
+npm install nestjs-console
+# or
 yarn add nestjs-console
 ```
 
+`commander` is installed with the package, you do not need to install it. Your project already has `@nestjs/common` and `@nestjs/core`.
+
 ## Requirements
 
-| nestjs-console | @nestjs/common & @nestjs/core | commander (bundled dependency) | Node.js     |
-| -------------- | ----------------------------- | ------------------------------ | ----------- |
-| 12.x (ES module) | 9.x, 10.x, 11.x, 12.x       | 11.x – 15.x                    | >= 22.12.0  |
-| 11.x           | 9.x, 10.x, 11.x, 12.x         | 11.x – 15.x                    | >= 22.12.0  |
-| 10.x           | 9.x, 10.x, 11.x               | 11.x – 13.x                    | >= 20.0.0   |
+| nestjs-console | NestJS (`@nestjs/common`, `@nestjs/core`) | commander (installed with it) | Node.js    |
+| -------------- | ----------------------------------------- | ----------------------------- | ---------- |
+| 12.x           | 9, 10, 11, 12                             | 11 to 15                      | >= 22.12.0 |
+| 11.x           | 9, 10, 11, 12                             | 11 to 15                      | >= 22.12.0 |
+| 10.x           | 9, 10, 11                                 | 11 to 13                      | >= 20.0.0  |
 
-Upgrading? See [Upgrade from v11 to v12](https://github.com/Pop-Code/nestjs-console/wiki/Upgrade-from-v11-to-v12) and [Upgrade from v10 to v11](https://github.com/Pop-Code/nestjs-console/wiki/Upgrade-from-v10-to-v11).
+## CommonJS and ES modules
 
-Using Jest with CommonJS? See [Jest](https://github.com/Pop-Code/nestjs-console/wiki/Upgrade-from-v11-to-v12#jest): commander 15 and NestJS 12 are ES modules.
+nestjs-console 12 is an ES module, like NestJS 12 and commander 15. It works in both kinds of projects:
 
-Next: [Getting started](https://github.com/Pop-Code/nestjs-console/wiki/Getting-started)
+-   **CommonJS projects** (the default of `nest new`): nothing to do. Node >= 22.12 loads ES modules with `require()`.
+-   **ES module projects** (`"type": "module"`): import your own files with their `.js` extension, eg `import { AppModule } from './app.module.js'`.
+
+The examples of this wiki use the CommonJS style (imports without extension).
+
+Using Jest in a CommonJS project? Read [Jest](Upgrade-from-v11-to-v12#jest) first.
+
+## TypeScript
+
+Enable the decorators in `tsconfig.json` (already done by `nest new`):
+
+```json
+{
+    "compilerOptions": {
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true
+    }
+}
+```
+
+`emitDecoratorMetadata` is needed by the dependency injection of NestJS, and by [typed options](Typed-options).
+
+Next: [Getting started](Getting-started)
