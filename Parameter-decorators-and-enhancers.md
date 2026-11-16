@@ -97,7 +97,7 @@ A guard that returns false throws a `ForbiddenException`. The value returned by 
 A command runs in a nest execution context only when its method or its class uses a parameter decorator (`@Arg`, `@Opt`, `@Cmd`, a custom decorator) or an enhancer (`@UseGuards`, `@UseInterceptors`, `@UsePipes`, `@UseFilters`).
 Other commands receive the arguments of commander, as before v11.1.0.
 
-In an execution context, the global enhancers of the application (`APP_GUARD`, `APP_INTERCEPTOR`, `APP_PIPE`, `APP_FILTER` providers) also apply.
+In an execution context, with NestJS >= 10, the global enhancers of the application (`APP_GUARD`, `APP_INTERCEPTOR`, `APP_PIPE`, `APP_FILTER` providers) also apply.
 If a global enhancer is written for HTTP (eg an authentication guard), skip the other contexts:
 
 ```ts
