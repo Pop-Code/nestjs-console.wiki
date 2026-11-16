@@ -16,6 +16,8 @@ Both can be used, `arguments` are added after the ones of `command`.
 deploy(env: string, instances: number) {}
 ```
 
+Arguments also accept `prompt`, see [Prompts](https://github.com/Pop-Code/nestjs-console/wiki/Prompts).
+
 A commander `Argument` can be used instead: `new Argument('<env>').choices(['staging', 'production'])`.
 
 ## Options
@@ -35,6 +37,7 @@ A commander `Argument` can be used instead: `new Argument('<env>').choices(['sta
 | `preset`                  | The value when the option is passed without its optional value (`[value]`)     |
 | `hidden`                  | Hide the option from the help                                                  |
 | `helpGroup`               | The heading of the group the option is listed in (commander >= 14)             |
+| `prompt`                  | Ask the value when it is missing, see [Prompts](https://github.com/Pop-Code/nestjs-console/wiki/Prompts) |
 
 ```ts
 @Command({

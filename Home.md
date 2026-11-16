@@ -10,6 +10,8 @@
 * [Command options](https://github.com/Pop-Code/nestjs-console/wiki/Command-handler-signature#command-options)
 * [Command settings (arguments, options, help...)](https://github.com/Pop-Code/nestjs-console/wiki/Command-settings)
 * [Parameter decorators, pipes, guards, interceptors and filters](https://github.com/Pop-Code/nestjs-console/wiki/Parameter-decorators-and-enhancers)
+* [Typed options](https://github.com/Pop-Code/nestjs-console/wiki/Typed-options)
+* [Prompts](https://github.com/Pop-Code/nestjs-console/wiki/Prompts)
 * [Testing commands](https://github.com/Pop-Code/nestjs-console/wiki/Testing)
 * [Shell completion](https://github.com/Pop-Code/nestjs-console/wiki/Shell-completion)
 * [How to execute the cli](https://github.com/Pop-Code/nestjs-console/wiki/how-to-execute-the-cli)

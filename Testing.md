@@ -24,6 +24,7 @@ The result contains:
 -   `error`: the error thrown by the command, or the commander error (unknown command, missing argument, help displayed...)
 -   `exitCode`: 0, the exit code of commander, or 1
 -   `stdout` and `stderr`: what commander wrote (help, version, errors). What the command writes with `console.log` is not captured, use `jest.spyOn(console, 'log')`
+-   `prompts`: the questions asked, when `answers` are passed (see [Prompts](https://github.com/Pop-Code/nestjs-console/wiki/Prompts#streams-and-tests))
 
 ## Override providers
 
