@@ -15,6 +15,7 @@
 * [Testing commands](https://github.com/Pop-Code/nestjs-console/wiki/Testing)
 * [Shell completion](https://github.com/Pop-Code/nestjs-console/wiki/Shell-completion)
 * [How to execute the cli](https://github.com/Pop-Code/nestjs-console/wiki/how-to-execute-the-cli)
+* [Upgrade from v11 to v12](https://github.com/Pop-Code/nestjs-console/wiki/Upgrade-from-v11-to-v12)
 * [Upgrade from v10 to v11](https://github.com/Pop-Code/nestjs-console/wiki/Upgrade-from-v10-to-v11)
 * [API](https://pop-code.github.io/nestjs-console)
 * [Changelog](https://github.com/Pop-Code/nestjs-console/blob/master/CHANGELOG.md)
