@@ -1,4 +1,4 @@
-[![nestjs-console](https://raw.githubusercontent.com/Pop-Code/nestjs-console/master/resources/logo-frame.png)](https://github.com/Pop-Code/nestjs-console)
+<img src="https://raw.githubusercontent.com/Pop-Code/nestjs-console/master/assets/banner.png" alt="nestjs-console: NestJS × CLI, command-line tools for your NestJS application" width="100%" />
 
 **nestjs-console** turns a [NestJS](https://nestjs.com) application into a command line interface, built on [commander](https://github.com/tj/commander.js).
 Your commands are NestJS providers: they inject your services, and can use pipes, guards, interceptors and exception filters.
