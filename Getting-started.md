@@ -8,6 +8,35 @@ Import your app module or any module you want to be loaded. Usually this is your
 import { BootstrapConsole } from 'nestjs-console';
 import { MyModule } from './module';
 
+new BootstrapConsole({
+    module: MyModule,
+    useDecorators: true
+}).run();
+```
+
+`run()` (since v11.1.0) creates the application, executes the command and always closes the application, so the `onModuleDestroy` and `onApplicationShutdown` hooks run (database connections are closed...).
+If the command fails, the error is printed and `process.exitCode` is set to 1 (or to the exit code of commander, eg for an unknown command). The process is not killed.
+
+You can configure the root cli with the `cli` option:
+
+```ts
+new BootstrapConsole({
+    module: MyModule,
+    useDecorators: true,
+    cli: {
+        name: 'my-cli',
+        description: 'The cli of my application',
+        version: '1.0.0',
+        options: [{ flags: '--verbose', description: 'Display more logs' }]
+    }
+}).run();
+```
+
+### Without run()
+
+To control each step, init the application and boot the cli yourself:
+
+```ts
 const bootstrap = new BootstrapConsole({
     module: MyModule,
     useDecorators: true
